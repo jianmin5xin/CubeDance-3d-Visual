@@ -1,6 +1,6 @@
 # Stacked Cube Dance 3D Visualizer
 
-![Stacked Cube Dance preview](./preview.png)
+![Stacked Cube Dance rotating 3D model](./cube-dance-rotation.gif)
 
 ## What Is Cube Dance?
 
@@ -30,6 +30,10 @@ This is an interactive Three.js version of a stacked Cube Dance model:
 The goal is to make the abstract Cube Dance relationship easier to see, rotate, inspect, and hear.
 
 ## Preview
+
+Static perspective view:
+
+![Stacked Cube Dance preview](./preview.png)
 
 Top/projection view:
 
