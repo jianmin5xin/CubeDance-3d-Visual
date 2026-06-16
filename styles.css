@@ -1,0 +1,277 @@
+:root {
+  color-scheme: dark;
+  --bg: #101416;
+  --panel: #161d20;
+  --panel-border: #2f3c42;
+  --text: #eef5f6;
+  --muted: #a8b8bd;
+  --major: #4eb4ff;
+  --minor: #ff6f9f;
+  --augmented: #ffd76a;
+  --edge: rgba(214, 231, 234, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button {
+  border: 1px solid #5a6c72;
+  border-radius: 8px;
+  background: #202a2e;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  padding: 10px 13px;
+}
+
+button:hover,
+select:hover {
+  border-color: #8aa0a8;
+  background: #29363b;
+}
+
+select {
+  width: 100%;
+  border: 1px solid #5a6c72;
+  border-radius: 8px;
+  background: #202a2e;
+  color: var(--text);
+  font: inherit;
+  padding: 10px 13px;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  min-height: 100vh;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+}
+
+.scene {
+  width: 100%;
+  height: 100vh;
+}
+
+.hud {
+  position: absolute;
+  inset: 18px auto auto 18px;
+  display: block;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--augmented);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 270px;
+  margin-bottom: 0;
+  font-size: 26px;
+  line-height: 1.12;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 270px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.legend span {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.major {
+  background: var(--major);
+}
+
+.minor {
+  background: var(--minor);
+}
+
+.augmented {
+  background: var(--augmented);
+}
+
+.panel {
+  border-left: 1px solid var(--panel-border);
+  background: var(--panel);
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.details {
+  min-height: 150px;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+}
+
+.chord-name {
+  margin-bottom: 6px;
+  color: var(--augmented);
+  font-size: 40px;
+  font-weight: 750;
+}
+
+.chord-notes {
+  margin-bottom: 14px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.chord-role,
+.explain p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.playback-options {
+  display: grid;
+  gap: 10px;
+}
+
+.playback-options label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.checkbox-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--augmented);
+}
+
+.playback-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 20;
+  width: min(340px, 92vw);
+  border-left: 1px solid var(--panel-border);
+  background: rgba(22, 29, 32, 0.98);
+  box-shadow: -18px 0 36px rgba(0, 0, 0, 0.28);
+  padding: 22px;
+  transform: translateX(100%);
+  transition: transform 180ms ease;
+}
+
+.playback-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+
+.drawer-header h2 {
+  margin: 0;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.drawer-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.explain {
+  border-top: 1px solid var(--panel-border);
+  padding-top: 18px;
+}
+
+@media (max-width: 840px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .scene {
+    height: 68vh;
+    min-height: 460px;
+  }
+
+  .hud {
+    inset: 16px 16px auto;
+    display: block;
+  }
+
+  .legend {
+    margin-top: 12px;
+  }
+
+  .panel {
+    border-top: 1px solid var(--panel-border);
+    border-left: 0;
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stacked Cube Dance Three.js</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Cube Dance 3D visualization">
+        <div id="scene" class="scene"></div>
+        <div class="hud">
+          <div>
+            <p class="eyebrow">Cube Dance</p>
+            <h1>上下级连的立方体之舞</h1>
+          </div>
+          <div class="legend" aria-label="图例">
+            <span><i class="dot major"></i>大三和弦</span>
+            <span><i class="dot minor"></i>小三和弦</span>
+            <span><i class="dot augmented"></i>增三枢纽</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-live="polite">
+        <h2>当前节点</h2>
+        <div id="details" class="details">
+          <p class="chord-name">C</p>
+          <p class="chord-notes">C - E - G</p>
+          <p class="chord-role">大三和弦。点击图中的节点可查看它和所在立方体区域。</p>
+        </div>
+
+        <div class="controls">
+          <button id="resetView" type="button">重置视角</button>
+          <button id="topView" type="button">俯视阶梯</button>
+          <button id="toggleSpin" type="button">暂停旋转</button>
+          <button id="openPlaybackDrawer" type="button">播放设置</button>
+        </div>
+
+        <div class="explain">
+          <h2>读图方式</h2>
+          <p>这个副本把 4 个 hexatonic 立方体排成上下级连的结构：每一层保持完整立方体形状，下一层相对上一层在三维对角线上错开一个边长。</p>
+          <p>黄色节点是增三枢纽；相邻两层现在精确共用同一个金色顶点，因此从俯视图看是阶梯格，从侧面看是角点相接。</p>
+          <p>底部红色方框是这些立方体投影到三棱柱底面后的阶梯轮廓。</p>
+          <p>边越短，代表越少的半音移动；这不是“越近越好听”，而是“声部进行越省力”。</p>
+        </div>
+      </aside>
+
+      <aside id="playbackDrawer" class="playback-drawer" aria-label="播放设置" aria-hidden="true">
+        <div class="drawer-header">
+          <h2>播放设置</h2>
+          <button id="closePlaybackDrawer" class="icon-button" type="button" aria-label="关闭播放设置">×</button>
+        </div>
+        <div class="playback-options">
+          <label for="playbackMode">播放模式</label>
+          <select id="playbackMode">
+            <option value="chord">同时播放</option>
+            <option value="arpeggio">分解播放</option>
+          </select>
+          <label for="timbreSelect">音色</label>
+          <select id="timbreSelect">
+            <option value="piano">钢琴</option>
+            <option value="guitar">吉他</option>
+            <option value="organ">风琴</option>
+            <option value="synth">合成器</option>
+          </select>
+          <label class="checkbox-row">
+            <input id="loopArpeggio" type="checkbox" />
+            <span>循环分解和弦</span>
+          </label>
+          <p class="drawer-note">开启循环后，点击任意节点会循环播放该节点的分解和弦；再点其他节点会切换循环目标。</p>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
